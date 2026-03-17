@@ -1,5 +1,8 @@
 *.out
 *.tst
 *.cmp
+*.html
+*.xml
+*.gif
 
 .DS_Store
