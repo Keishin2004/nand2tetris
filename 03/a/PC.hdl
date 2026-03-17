@@ -15,4 +15,7 @@ CHIP PC {
     
     PARTS:
     //// Replace this comment with your code.
+    Inc16(in=w0, out=w1);
+    Mux8Way16(a=w0, b=w1, c=in, d=in, e=false, f=false, g=false, h=false, sel[2]=reset, sel[1]=load, sel[0]=inc , out=w2);
+    Register(in=w2, load=true, out=out, out=w0);
 }
