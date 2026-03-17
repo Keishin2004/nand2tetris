@@ -1,0 +1,9 @@
+// File name: projects/2/Nzset.hdl
+CHIP Nzset {
+    IN in[16];
+    OUT out;
+
+    PARTS:
+    //// Replace this comment with your code.
+    And(a=true, b=in[15], out=out);
+}

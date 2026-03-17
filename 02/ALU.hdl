@@ -42,4 +42,28 @@ CHIP ALU {
 
     PARTS:
     //// Replace this comment with your code.
+    Mux16(a=x, b=false, sel=zx, out=x1);
+    
+    Not16(in=x1, out=notx);
+    Mux16(a=x1, b=notx, sel=nx, out=x2);
+
+    Mux16(a=y, b=false, sel=zy, out=y1);
+
+    Not16(in=y1, out=noty);
+    Mux16(a=y1, b=noty, sel=ny, out=y2);
+
+    And16(a=x2, b=y2, out=xay);
+    Add16(a=x2, b=y2, out=xpy);
+
+    Mux16(a=xay, b=xpy, sel=f, out=xopy);
+
+    Not16(in=xopy, out=nxopy);
+    Mux16(a=xopy, b=nxopy, sel=no, out=wout);
+
+    Or16Way(in=wout, out=or);
+    Not(in=or, out=zr);
+
+    Nzset(in=wout, out=ng);
+
+    Mux16(a=wout, b=wout, sel=false, out=out);
 }
