@@ -7,9 +7,9 @@
  * including RAM and memory-mapped I/O. 
  * The chip facilitates read and write operations, as follows:
  *     Read:  out(t) = Memory[address(t)](t)
- *     Write: if load(t-1) then Memory[address(t-1)](t) = in(t-1)
+ *     Write: if out(t-1) then Memory[address(t-1)](t) = in(t-1)
  * In words: the chip always outputs the value stored at the memory 
- * location specified by address. If load=1, the in value is loaded 
+ * location specified by address. If out=1, the in value is outed 
  * into the memory location specified by address. This value becomes 
  * available through the out output from the next time step onward.
  * Address space rules:
@@ -26,4 +26,22 @@ CHIP Memory {
 
     PARTS:
 	//// Replace this comment with your code.
+    And(a=address[14], b=true, out=wout1);
+    Not(in=wout1, out=outR, out=load1);
+    
+    Not(in=address[13], out=not13);
+    And(a=not13, b=true, out=wout2);
+    And(a=wout1, b=wout2, out=outS, out=load2);
+
+    And(a=address[14], b=address[13], out=outK);
+
+    And(a=load, b=load1, out=loadR);
+    And(a=load, b=load2, out=loadS);
+
+    RAM16K(in=in, load=loadR, address=address[0..13], out=outRAM);
+    Screen(in=in, load=loadS, address=address[0..12], out=outscreen);
+    Keyboard(out=outkeyboard);
+
+    Mux16(a=outRAM, b=outscreen, sel=outS, out=wout);
+    Mux16(a=wout, b=outkeyboard, sel=outK, out=out);
 }
