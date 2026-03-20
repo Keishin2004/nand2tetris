@@ -33,4 +33,29 @@ CHIP CPU {
 
     PARTS:
 	//// Replace this comment with your code.
+    Mux16(a=instruction, b=outALU, sel=instruction[15], out=outMux1);
+
+    Not(in=instruction[15], out=Ainst);
+    Or(a=instruction[5], b=Ainst, out=loadA);
+    ARegister(in=outMux1, load=loadA, out=outA, out[0..14]=addressM);
+
+    Not(in=ng, out=notng);
+    Not(in=zr, out=notzr);
+    And(a=notng, b=notzr, out=ps);
+    And(a=instruction[0], b=ps, out=psF);
+    And(a=instruction[1], b=zr, out=zrF);
+    And(a=instruction[2], b=ng, out=ngF);
+    Or(a=psF, b=zrF, out=pzF);
+    Or(a=pzF, b=ngF, out=loadF);
+    And(a=instruction[15], b=loadF, out=jump);
+    Not(in=jump, out=inc);
+    PC(in=outA, load=jump, inc=inc, reset=reset, out[0..14]=pc);
+
+    Mux16(a=outA, b=inM, sel=instruction[12], out=outMux2);
+    
+    DRegister(in=outALU, load=instruction[4], out=outD);
+    
+    ALU(x=outD, y=outMux2, zx=instruction[11], nx=instruction[10], zy=instruction[9], ny=instruction[8], f=instruction[7], no=instruction[6], out=outM, out=outALU, zr=zr, ng=ng);
+
+    And(a=instruction[3], b=instruction[15], out=writeM);
 }
