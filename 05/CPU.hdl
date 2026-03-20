@@ -53,7 +53,8 @@ CHIP CPU {
 
     Mux16(a=outA, b=inM, sel=instruction[12], out=outMux2);
     
-    DRegister(in=outALU, load=instruction[4], out=outD);
+    And(a=instruction[4], b=instruction[15], out=loadD);
+    DRegister(in=outALU, load=loadD, out=outD);
     
     ALU(x=outD, y=outMux2, zx=instruction[11], nx=instruction[10], zy=instruction[9], ny=instruction[8], f=instruction[7], no=instruction[6], out=outM, out=outALU, zr=zr, ng=ng);
 
