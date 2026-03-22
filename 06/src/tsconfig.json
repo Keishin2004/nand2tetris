@@ -41,5 +41,5 @@
     "skipLibCheck": true,
     "moduleResolution": "node"
   },
-  "include": ["./*.ts"]
+  "include": ["./**/*.ts"]
 }

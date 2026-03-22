@@ -37,10 +37,18 @@ const dest_s2b: Record<destStr, dest_bin> = {
   M: '001',
   D: '010',
   DM: '011',
+  MD: '011',
   A: '100',
   AM: '101',
+  MA: '101',
   AD: '110',
+  DA: '110',
   ADM: '111',
+  AMD: '111',
+  DAM: '111',
+  DMA: '111',
+  MAD: '111',
+  MDA: '111',
 };
 const comp_s2b: Record<compStr, comp_bin> = {
   '0': '0101010',
@@ -83,16 +91,16 @@ const jump_s2b: Record<jumpStr, jump_bin> = {
   JMP: '111',
 };
 
-const dest = (dest: destStr): dest_bin => {
+const dest_code = (dest: destStr): dest_bin => {
   return dest_s2b[dest];
 };
 
-const comp = (comp: compStr): comp_bin => {
+const comp_code = (comp: compStr): comp_bin => {
   return comp_s2b[comp];
 };
 
-const jump = (jump: jumpStr): jump_bin => {
+const jump_code = (jump: jumpStr): jump_bin => {
   return jump_s2b[jump];
 };
 
-export { dest, comp, jump };
+export { dest_code, comp_code, jump_code };

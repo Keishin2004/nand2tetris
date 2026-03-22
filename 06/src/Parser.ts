@@ -9,12 +9,12 @@ import { readFile } from 'fs/promises';
 export type Instruction = 'A_INSTRUCTION' | 'C_INSTRUCTION' | 'L_INSTRUCTION';
 
 const init_assembler = async () => {
-  console.log('init_assembler()');
+  // console.log('init_assembler()');
   if (process.argv.length !== 3) {
     throw new Error(`Usage : node ${process.argv[1]} input.asm`);
   }
   const read_file = process.argv[2];
-  console.log(read_file);
+  // console.log(read_file);
   const content: string = await loadFile(read_file as string);
   const lines: string[] = content.split(/\r?\n/);
   return lines;
@@ -29,7 +29,7 @@ async function loadFile(file: string): Promise<string> {
 }
 
 const hasMoreLines = (lines: string[]): boolean => {
-  console.log(`hasMoreLines(${lines})`);
+  // console.log(`hasMoreLines(${lines})`);
   if (lines.length) {
     return true;
   } else {
@@ -38,30 +38,30 @@ const hasMoreLines = (lines: string[]): boolean => {
 };
 
 const advance = (lines: string[]): string => {
-  console.log(`advance(${lines})`);
-  let count = 0;
+  // console.log(`advance(${lines})`);
+  // let count = 0;
   while (true) {
-    count++;
+    // count++;
     const line: string | undefined = lines[0];
     if (line === undefined) {
-      process.exit();
+      return '';
     }
-    console.log(count, lines);
+    // console.log(count, lines);
+    const delete_space: string = line.replace(/\s+/g, '');
     if (line === '') {
       lines.shift();
       continue;
-    } else if (line.indexOf('//') === 0) {
+    } else if (delete_space.indexOf('//') === 0) {
       lines.shift();
       continue;
     } else {
-      const delete_space: string = line.replace(/\s+/g, '');
-      return line;
+      return delete_space;
     }
   }
 };
 
 const instructionType = (inst: string): Instruction => {
-  console.log(`instructionType(${inst})`);
+  // console.log(`instructionType(${inst})`);
   if (inst.indexOf('@') === 0) {
     return 'A_INSTRUCTION';
   } else if (inst.indexOf('(') === 0) {
@@ -72,7 +72,7 @@ const instructionType = (inst: string): Instruction => {
 };
 
 const symbol = (inst: string): string => {
-  console.log(`symbol(${inst})`);
+  // console.log(`symbol(${inst})`);
   if (inst.indexOf('(') === 0) {
     return inst.slice(1, -1);
   } else {
@@ -81,7 +81,23 @@ const symbol = (inst: string): string => {
   }
 };
 
-export type destStr = 'null' | 'M' | 'D' | 'DM' | 'A' | 'AM' | 'AD' | 'ADM';
+export type destStr =
+  | 'null'
+  | 'M'
+  | 'D'
+  | 'DM'
+  | 'MD'
+  | 'A'
+  | 'AM'
+  | 'MA'
+  | 'AD'
+  | 'DA'
+  | 'ADM'
+  | 'AMD'
+  | 'DAM'
+  | 'DMA'
+  | 'MAD'
+  | 'MDA';
 export type compStr =
   | '0'
   | '1'
@@ -121,7 +137,24 @@ export type jumpStr =
   | 'JLE'
   | 'JMP';
 
-const destValues: destStr[] = ['null', 'M', 'D', 'DM', 'A', 'AM', 'AD', 'ADM'];
+const destValues: destStr[] = [
+  'null',
+  'M',
+  'D',
+  'DM',
+  'MD',
+  'A',
+  'AM',
+  'MA',
+  'AD',
+  'DA',
+  'ADM',
+  'AMD',
+  'DAM',
+  'DMA',
+  'MAD',
+  'MDA',
+];
 const compValues: compStr[] = [
   '0',
   '1',
@@ -147,7 +180,7 @@ const compValues: compStr[] = [
   'M+1',
   'M-1',
   'D+M',
-  'D-A',
+  'D-M',
   'M-D',
   'D&M',
   'D|M',
@@ -164,14 +197,17 @@ const jumpValues: jumpStr[] = [
 ];
 
 const dest = (inst: string): destStr | null => {
-  console.log(`dest(${inst})`);
+  // console.log(`dest(${inst})`);
   const index_eq = inst.indexOf('=');
+  if (index_eq === -1) {
+    return 'null';
+  }
   const dest: destStr = inst.slice(0, index_eq) as destStr;
   return destValues.includes(dest) ? dest : null;
 };
 
 const comp = (inst: string): compStr | null => {
-  console.log(`comp(${inst})`);
+  // console.log(`comp(${inst})`);
   const index_eq = inst.indexOf('=');
   const index_semi = inst.indexOf(';');
 
@@ -185,40 +221,16 @@ const comp = (inst: string): compStr | null => {
 };
 
 const jump = (inst: string): jumpStr | null => {
-  console.log(`jump(${inst})`);
+  // console.log(`jump(${inst})`);
   const index_semi = inst.indexOf(';');
 
   if (index_semi === -1) {
-    return null;
+    return 'null';
   } else {
     const jump: jumpStr = inst.slice(index_semi + 1) as jumpStr;
     return jumpValues.includes(jump) ? jump : null;
   }
 };
-
-async function test(): Promise<void> {
-  const lines: string[] = await init_assembler();
-  while (hasMoreLines(lines)) {
-    const inst: string = advance(lines);
-    console.log(inst);
-    const inst_type: Instruction = instructionType(inst);
-    console.log(inst_type);
-    switch (inst_type) {
-      case 'A_INSTRUCTION':
-      case 'L_INSTRUCTION':
-        console.log(symbol(inst));
-        break;
-      case 'C_INSTRUCTION':
-        console.log(
-          `dest : ${dest(inst)}, comp : ${comp(inst)}, jump : ${jump(inst)}`,
-        );
-        break;
-    }
-    lines.shift();
-  }
-}
-
-test();
 
 export {
   init_assembler,
