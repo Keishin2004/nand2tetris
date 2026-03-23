@@ -11,9 +11,41 @@ import {
   type Instruction,
 } from './Parser.js';
 import { comp_code, dest_code, jump_code } from './Code.js';
+import {
+  addEntry,
+  contains,
+  getAddress,
+  init_table,
+  type TableType,
+} from './SymbolTable.js';
 
 async function main(): Promise<void> {
   const lines: string[] = await init_assembler();
+  const table_lines : string[] = await init_assembler();
+
+  let table: TableType = init_table();
+
+  let count: number = 16;
+
+  while (hasMoreLines(table_lines)) {
+    console.log('Loop1');
+    const inst: string = advance(table_lines);
+    if (inst === '') {
+      break;
+    }
+    const inst_type: Instruction = instructionType(inst);
+    if (inst_type === 'A_INSTRUCTION') {
+      const symbol_A: string = symbol(inst);
+      if (isNaN(Number(symbol_A)) && !contains(symbol_A, table)) {
+        table = addEntry(symbol_A, count, table);
+        count += 1;
+      }
+    }
+    table_lines.shift();
+  }
+
+  console.log(table);
+
   let data: string = '';
   while (hasMoreLines(lines)) {
     const inst: string = advance(lines);
@@ -25,6 +57,15 @@ async function main(): Promise<void> {
     // console.log(inst_type);
     switch (inst_type) {
       case 'A_INSTRUCTION':
+        const symbol_A: string = symbol(inst);
+        if (contains(symbol_A, table)) {
+          data += Number(getAddress(symbol_A, table))
+            .toString(2)
+            .padStart(16, '0');
+        } else {
+          data += Number(symbol(inst)).toString(2).padStart(16, '0');
+        }
+        break;
       case 'L_INSTRUCTION':
         data += Number(symbol(inst)).toString(2).padStart(16, '0');
         break;
