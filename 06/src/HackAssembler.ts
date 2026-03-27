@@ -21,7 +21,7 @@ import {
 
 async function main(): Promise<void> {
   const lines: string[] = await init_assembler();
-  const table_lines : string[] = await init_assembler();
+  const table_lines: string[] = await init_assembler();
 
   let table: TableType = init_table();
 
