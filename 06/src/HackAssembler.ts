@@ -45,7 +45,7 @@ async function main(): Promise<void> {
     linenum++;
   }
 
-  console.log(table);
+  // console.log(table);
 
   let data: string = '';
   while (hasMoreLines(lines)) {
@@ -104,7 +104,7 @@ async function main(): Promise<void> {
   const filename = process.argv[2]?.slice(0, extension_index);
   writeBiFile(filename as string, data);
 
-  console.log('Finish!');
+  // console.log('Finish!');
 }
 
 async function writeBiFile(filename: string, data: string) {
