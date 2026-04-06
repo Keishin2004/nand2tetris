@@ -4,5 +4,8 @@
 *.html
 *.xml
 *.gif
+node_modules/
+dist/
+*.hack
 
 .DS_Store
