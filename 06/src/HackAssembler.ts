@@ -1,3 +1,8 @@
+/**
+ * @file HackAssembler.ts
+ * @author Keishin FUKUZAKI
+ */
+
 import { promises } from 'fs';
 import {
   advance,

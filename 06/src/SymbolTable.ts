@@ -1,3 +1,8 @@
+/**
+ * @file SymbolTable.ts
+ * @author Keishin FUKUZAKI
+ */
+
 export type TableType = Record<string, string>;
 
 const init_table = (): TableType => {

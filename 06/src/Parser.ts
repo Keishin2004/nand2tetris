@@ -1,7 +1,6 @@
 /**
  * @file Parser.ts
  * @author Keishin FUKUZAKI
- * @date 2026/3/20
  */
 
 import { readFile } from 'fs/promises';

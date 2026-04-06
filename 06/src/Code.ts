@@ -1,3 +1,8 @@
+/**
+ * @file Code.ts
+ * @author Keishin FUKUZAKI
+ */
+
 import type { compStr, destStr, jumpStr } from './Parser';
 
 type dest_bin = '000' | '001' | '010' | '011' | '100' | '101' | '110' | '111';
